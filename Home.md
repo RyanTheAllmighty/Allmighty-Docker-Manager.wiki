@@ -1,4 +1,3 @@
-# Allmighty Docker Manager
 Allmighty Docker Manager (ADM for short) is a command line application written in NodeJS which manages Docker containers for a set of applications defined by the user.
 
 This utility deals with 2 concepts. Applications and Components.
