@@ -1,5 +1,8 @@
 This is a listing of all the commands available in Allmighty Docker Manager.
 
+## Commands
+- [Build](#build)
+
 ## Note About Commands
 All the commands for this are run through NodeJS with the global adm executable provided by NPM.
 
