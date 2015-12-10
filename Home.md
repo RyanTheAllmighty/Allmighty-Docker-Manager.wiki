@@ -1,38 +1,7 @@
 Allmighty Docker Manager (ADM for short) is a command line application written in NodeJS which manages Docker containers for a set of applications defined by the user.
 
-This utility deals with 2 concepts. Applications and Components.
-
-## Applications
-Applications are defined in the applications folder and are json files.
-
-Each application represents a single application (be it a website, monitoring solution or other) that is to be run with Docker.
-
-Each application contains one or more components which is explained more below.
-
-An application is saved as a json file with the filename being the applications internal name. For instance for a application for a website of 'www.baloonsaredeadly.com' you might have a balloonsaredeadly.json file in the applications folder.
-
-For an example of the json file needed by this utility, please see the samples directory.
-
-## Components
-Components are defined in the components folder and are nothing more than simple Docker build folders.
-
-For instance if you have a component for PHP, simply make a folder in the components directory called PHP and pop your Dockerfile in that directory and anything else needed to build the image.
-
-There are no examples of this, as they're no different than your standard build directories you'd make for Docker.
-
-# Using The Application
-
-## Installation
-To install this simply run the following in your console:
-
-```
-npm install -g allmighty-docker-manager
-```
-
-Once done it will give access to the 'adm' command. Simply run this command in any folder with your settings file (example provided in the repo) and applications and components.
-
-Please note that this application was created using NodeJS version 4.2.2 and may or may not work on any versions of NodeJS earlier. This application uses ES6 features, so turning on harmony for older versions may or may not work.
-
+## Getting started
+To get started with using Allmighty Docker Manager see the [Getting Started](getting-started) page.
 
 ## Note About Commands
 All the commands for this are run through NodeJS with the app.js file.
@@ -176,93 +145,6 @@ adm completion >> ~/.zshrc
 ```
 
 This will add the completion to your .bashrc or .zshrc files.
-
-## Application Utility Files
-Application utility files are single JS files named adm-util.js in a applications folder. It's job is to provide simple utility commands to use during any interaction with applications.
-
-The file should simply export methods you need to be available. A sample is included below with information about the methods.
-
-```js
-(function () {
-    'use strict';
-
-    module.exports = {
-        /**
-         * An array of modules we want to be passed. These can take the form of a simple string or an object with the key being the name to export it as.
-         *
-         * For instance {_: 'lodash'} will provide a modules._ with the required module called lodash.
-         */
-        modules: ['request', {_: 'lodash'}],
-        /**
-         * This runs before starting the application and is run before any container is created or brung up.
-         *
-         * @param {Application} application - This is the application that is being brought online
-         * @param {Object} [modules] - This is an object of the requested required in modules (if any)
-         * @returns {Promise} - Resolves when done. A reject will stop the application from coming up
-         */
-        preUp: function (application, modules) {
-            return new Promise(function (resolve, reject) {
-                resolve();
-            });
-        },
-        /**
-         * This runs before stopping the application and is run before any container is brung down.
-         *
-         * @param {Application} application - This is the application that is being brought online
-         * @param {Object} [modules] - This is an object of the requested required in modules (if any)
-         * @returns {Promise} - Resolves when done. A reject will stop the application from coming down
-         */
-        preDown: function (application, modules) {
-            return new Promise(function (resolve, reject) {
-                resolve();
-            });
-        }
-    };
-})();
-```
-
-## Component Utility Files
-Component utility files are single JS files named adm-util.js in a components folder. It's job is to provide simple utility commands to use during any interaction with components.
-
-The file should simply export methods you need to be available. A sample is included below with information about the methods.
-
-```js
-(function () {
-    'use strict';
-
-    module.exports = {
-        /**
-         * An array of modules we want to be passed. These can take the form of a simple string or an object with the key being the name to export it as.
-         *
-         * For instance {_: 'lodash'} will provide a modules._ with the required module called lodash.
-         */
-        modules: ['request', {_: 'lodash'}],
-        /**
-         * This gets the latest version of this component for use in the build process as a VERSION build argument and also as the tag.
-         *
-         * @param {Object} [modules] - This is an object of the requested required in modules (if any)
-         * @returns {Promise} - Resolves with a String version else will reject with an Error object
-         */
-        getLatestVersion: function (modules) {
-            return new Promise(function (resolve, reject) {
-                return resolve('1.2.3');
-            });
-        },
-         /**
-          * This gets an array of all the available versions of this component.
-          *
-          * @param {Object} options - This is an object of options passed from the command line
-          * @param {Object} [modules] - This is an object of the requested required in modules (if any)
-          * @returns {Promise} - Resolves with a String version else will reject with an Error object
-          */
-         getAvailableVersions: function (options, modules) {
-             return new Promise(function (resolve, reject) {
-                return resolve(['1.2.3', '1.2.4']);
-             });
-         }
-    };
-})();
-```
 
 # Development
 
