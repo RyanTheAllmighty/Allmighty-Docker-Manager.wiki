@@ -26,7 +26,7 @@ If you wish to run things asynchronously, then you can add on the --async argume
 adm build --async
 ```
 
-## Build
+## Build <sup><sup><sub>[Top](#Commands)</sub></sup></sup>
 The build command will build the given component/s.
 
 ### Options
