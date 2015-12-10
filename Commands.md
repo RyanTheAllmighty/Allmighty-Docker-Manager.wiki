@@ -1,7 +1,7 @@
 This is a listing of all the commands available in Allmighty Docker Manager.
 
 ## Commands
-- [Build](#build)
+- [Build](#build-top)
 
 ## Note About Commands
 All the commands for this are run through NodeJS with the global adm executable provided by NPM.
@@ -26,7 +26,7 @@ If you wish to run things asynchronously, then you can add on the --async argume
 adm build --async
 ```
 
-## Build <sup><sup><sub>[Top](#Commands)</sub></sup></sup>
+## Build <sup><sup><sub>[Top](#commands)</sub></sup></sup>
 The build command will build the given component/s.
 
 ### Options
