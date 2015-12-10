@@ -26,10 +26,67 @@ The settings.json file contains the settings needed to run the application.
 
 The best way to create this file is to make a copy of the sample file provided [here](https://raw.githubusercontent.com/RyanTheAllmighty/Allmighty-Docker-Manager/master/sample/settings.json) and modify it for your needs.
 
-For a full listing of all the settings visit the [settings page](settings).
+For a full listing of all the settings visit the [Settings](settings) page.
+
+## directories.json
+The directories.json file contains a list of all the base directories Allmighty Docker Manager will use and substitute from variables in your application.json files.
+
+The best way to create this file is to make a copy of the sample file provided [here](https://raw.githubusercontent.com/RyanTheAllmighty/Allmighty-Docker-Manager/master/sample/directories.json) and modify it for your needs.
+
+For a full listing of all the settings visit the [Directories](directories) page.
+
+## variables.json
+The variables.json file contains a list of all the variables to substitute from in your application.json files. Things such as commonly used, but can change, values such as repository urls.
+
+The best way to create this file is to make a copy of the sample file provided [here](https://raw.githubusercontent.com/RyanTheAllmighty/Allmighty-Docker-Manager/master/sample/variables.json) and modify it for your needs.
+
+For a full listing of all the settings visit the [Variables](variables) page.
 
 ## Adding applications
+Now you're read to add in your first application.
+
+The simple way to define what an application is a single website. You might have a PHP website running nginx as the web server, PHP 7 as the interpreter and an instance of Redis for caching.
+
+Lets say this website is called My Awesome Service.
+
+So in your [base directory](#Directory) create a folder called `MyAwesomeService` and inside create an application.json file.
+
+The best way to create this file is to make a copy of the sample file provided [here](https://raw.githubusercontent.com/RyanTheAllmighty/Allmighty-Docker-Manager/master/sample/applications/application/application.json) and modify it for your needs.
+
+For a full listing of all the things you can put in your application.json visit the [Application](application) page.
 
 ## Adding components
+Once you have an application defined, you may or may not want to have Allmighty Docker Manager manage your components also. This part is completely optional and will work without having any components.
+
+If you have a component simply create a folder for it in your [base directory](#Directory) and pop in all your files including a Dockerfile to build.
+
+When you're ready to build the component just run the following:
+
+```
+adm build component-name
+```
+
+For more details about the build command and all it's options see the [Commands](commands#build) page.
 
 ## Starting an application
+To start up your application you've created you can run the following:
+
+```
+adm up application-name
+```
+
+Then to bring it down:
+
+```
+adm down application-name
+```
+
+You can also restart your application:
+
+```
+adm restart application-name
+```
+
+If you don't provide a name of an application when running any of the up, down or restart commands, it will run the action on all the applications you've defined.
+
+For more details on the commands and their options see the [up](commands#up), [down](commands#down) and [restart](commands#restart) pages on the wiki.

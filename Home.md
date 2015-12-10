@@ -3,29 +3,6 @@ Allmighty Docker Manager (ADM for short) is a command line application written i
 ## Getting started
 To get started with using Allmighty Docker Manager see the [Getting Started](getting-started) page.
 
-## Note About Commands
-All the commands for this are run through NodeJS with the app.js file.
-
-You run the commands like below:
-
-```
-adm <command name> <command option> --<switch> --<argument>=<value>
-```
-
-There can be multiple command names as well as command options. More details will be in the sections below.
-
-You may wish to alias this to something to make it less work to write out. But that's completely up to you, and will work either way.
-
-There are commands which will target either a single application/component, or there is a command which will target many or possibly all of the applications/components.
-
-In the cases where more than one application/component is targeted, then the process is run synchronously, meaning one at a time.
-
-If you wish to run things asynchronously, then you can add on the --async argument to the command. For instance:
-
-```
-adm build --async
-```
-
 ## Getting Started
 To get started simply make a copy of the settings.json file in the sample directory and save it to a directory you'll run the application from and fill in the details.
 
@@ -114,18 +91,6 @@ adm monitor --port=8000
 
 The default port for the monitor to run on is 8080 and in the example above we're running it on port 8000. Just pass your web browser to port 8000 of the machine's IP and you'll get into the container's web interface running [cAdvisor](https://github.com/google/cadvisor)
 
-## Environment Variables
-There are very few environment variables that ADM takes into consideration, but they are listed below:
-
-### ADM_STORAGE_PATH
-This allows you to specify where your application and components folders are, as well as your settings.json. This is useful if you're running the tool from a different directory to where those are stored.
-
-Example:
-
-```
-export ADM_STORAGE_PATH=/path/to/folder
-```
-
 ## Command Line Completion
 ADM provides command line completion built into the application.
 
@@ -146,7 +111,7 @@ adm completion >> ~/.zshrc
 
 This will add the completion to your .bashrc or .zshrc files.
 
-# Development
+## Development
 
 ## Environment
 This application was created, tested and used with NodeJS 4.2.2.
