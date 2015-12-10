@@ -34,7 +34,7 @@ The below is an example of what is in the directories.json file as found in the 
 
 To reference this directory in your application.json volumes section for a layer you'd use the below syntax:
 
-```
+```json
 {
     "host": "${d:test_global}",
     "container": "/mnt/path"
