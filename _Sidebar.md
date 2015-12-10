@@ -1,1 +1,5 @@
-- [Getting Started](Getting Started)
+- [Getting Started](getting-started)
+- [Applications](applications)
+- [Components](components)
+- [Directories](directories)
+- [Variables](variables)
