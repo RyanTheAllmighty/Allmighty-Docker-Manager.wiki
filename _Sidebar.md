@@ -1,11 +1,10 @@
-### Application Configuration
+## Configuration
 - [Applications](applications)
 - [Components](components)
 - [Directories](directories)
 - [Settings](settings)
 - [Variables](variables)
 
-### Using ADM
+## Using ADM
 - [Getting Started](getting-started)
-
 - [Commands](commands)
