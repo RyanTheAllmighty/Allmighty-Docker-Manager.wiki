@@ -66,8 +66,11 @@ This is an object which contains settings for the logging portion of Allmighty D
 
 The level attribute determines the level of logging to show when interacting with Allmighty Docker Manager via the `adm` command on the command line. It should be set to `info` whenever possible and to `debug` when working with the source code or wanting to get more debugging information back.
 
+You can also provide a debugLevel property which is an integer between 1 and 5 which controls the verboseness of the debug logging that is logged. More information can be found out about it [here](developers#Debug-logging).
+
 ```js
 "logging": {
-     "level": "info"
+     "level": "info",
+     "debugLevel": 1
  }
 ```
